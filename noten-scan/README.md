@@ -40,10 +40,16 @@ degrade the result. The skill therefore reviews the output against the original 
 typical homr errors, but you should still proof-read the result. Details:
 [`skills/noten-scan/references/known-issues.md`](skills/noten-scan/references/known-issues.md).
 
-## Copyright note
+## Legal notice
 
-Scans of printed music are usually copyrighted. Do not commit scans or conversion results to
-public repositories.
+Use this skill only for sheet music that you own the rights to, that you are licensed to copy
+and convert, or that is in the public domain. Scans of printed music are usually protected by
+copyright, and the rules differ by country. This is not legal advice.
+
+As a guardrail, the skill reminds you briefly when it recognizes a publisher's copyright notice
+on the scanned pages. The reminder is a prompt-level instruction to Claude, not a technical
+safeguard, and it cannot verify rights. Do not commit scans or conversion results to public
+repositories.
 
 ## Third-party components
 
