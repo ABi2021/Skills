@@ -40,10 +40,16 @@ Fotos verschlechtern das Ergebnis. Der Skill prüft die Ausgabe gegen die Vorlag
 typische homr-Fehler; das Ergebnis sollte trotzdem Korrektur gelesen werden. Details (englisch):
 [`skills/noten-scan/references/known-issues.md`](skills/noten-scan/references/known-issues.md).
 
-## Urheberrecht
+## Rechtlicher Hinweis
 
-Scans gedruckter Noten sind meist urheberrechtlich geschützt. Scans und Ergebnisse nicht in
-öffentliche Repositories einchecken.
+Den Skill nur für Noten verwenden, an denen du die Rechte hast, die du lizenziert kopieren und
+umwandeln darfst oder die gemeinfrei sind. Scans gedruckter Noten sind meist urheberrechtlich
+geschützt, und die Regeln unterscheiden sich je nach Land. Das ist keine Rechtsberatung.
+
+Als Schutzmaßnahme erinnert der Skill kurz an die Lizenzpflicht, wenn er auf den gescannten
+Seiten einen Verlags-Copyright-Vermerk erkennt. Die Erinnerung ist eine Anweisung an Claude und
+keine technische Sperre; sie kann Rechte nicht prüfen. Scans und Ergebnisse nicht in öffentliche
+Repositories einchecken.
 
 ## Drittkomponenten
 

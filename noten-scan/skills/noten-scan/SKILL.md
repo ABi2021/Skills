@@ -26,6 +26,26 @@ If installation or model download fails for lack of network access: stop and tel
 which domains must be allowed (on claude.ai: Settings -> Capabilities -> code execution,
 additional allowed domains), or that the skill runs reliably in Claude Code. Never invent results.
 
+## Legal notice
+
+Use this skill only for sheet music that you own the rights to, that you are licensed to copy
+and convert (e.g. with the rights holder's permission, or as far as your local law and licence
+terms allow for private use), or that is in the public domain. Scans of printed music are
+usually protected by copyright (composer, arranger, publisher's engraving), and the rules
+differ by country. This is not legal advice, and the skill cannot verify rights.
+
+**Copyright reminder (guardrail)**: while looking at the original pages (step 1 and step 3), check
+whether a publisher's or rights holder's notice is recognizable, e.g. (c)/(C) with a year and
+name, "all rights reserved" / "Alle Rechte vorbehalten", a publisher imprint, ISMN or plate
+number, or a photocopying prohibition. If so, add **one short sentence at the start of the final
+reply**, in the user's language, then deliver the result as usual. Example: "The score carries a
+publisher's copyright notice - please use the conversion only if you hold the rights or a licence
+for it." Rules: remind once per job, do not lecture, do not repeat it for each page, and do not
+refuse on this basis alone. Stop and decline only if the user states that they want to distribute
+the result without the rights. If the user has already said that they own the rights or that the
+work is public domain, do not remind. No visible notice does not mean the work is free: the
+legal notice above applies regardless.
+
 ## Workflow
 
 1. **Determine inputs**: uploaded files (PDF, JPG, PNG) in page order. On claude.ai uploads
@@ -101,6 +121,7 @@ additional allowed domains), or that the skill runs reliably in Claude Code. Nev
    measures, findings from the review, known limitations only where relevant.
 
 5. **Do not commit**: scans and results are usually copyrighted - put none of them in a repository.
+   Do not publish or share them without the rights (see Legal notice).
 
 ## On request: corrections
 
