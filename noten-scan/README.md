@@ -1,13 +1,57 @@
 # noten-scan
 
-Claude-Skill: wandelt Notenblätter (PDF-Scans oder Fotos, auch mehrseitig) per Notenerkennung (OMR, [homr](https://github.com/liebharc/homr)) in eine **ABC-Datei** (für MobileSheets) und eine **MusicXML-Datei** um, inklusive Vorschaubild.
+*Deutsche Version: [README.de.md](README.de.md)*
+
+A Claude skill that converts sheet music (PDF scans or photos, multi-page too) into an
+**ABC file** (e.g. for [MobileSheets](https://www.zubersoft.com/mobilesheets/)) and a
+**MusicXML file**, plus a preview image. Recognition is done by the open-source OMR engine
+[homr](https://github.com/liebharc/homr); the skill adds a structured review and correction
+workflow on top (measure check, repeated clefs, tie/accidental errors, key and time changes,
+chord symbols and other elements homr does not detect).
 
 ## Installation
 
-Als Skill: Ordner `skills/noten-scan` nach `~/.claude/skills/noten-scan` kopieren.
+**As a skill** (Claude Code): copy `skills/noten-scan` to `~/.claude/skills/noten-scan`.
 
-Als Plugin: dieses Repo als Plugin in Claude Code einbinden (`.claude-plugin/plugin.json`).
+**As a plugin** (Claude Code): add this repository as a plugin (`.claude-plugin/plugin.json`).
 
-## Nutzung
+**claude.ai**: zip the folder `skills/noten-scan` (so that `SKILL.md` is inside the top-level
+folder) and upload it under Settings -> Capabilities -> Skills. Code execution must be enabled
+and the domains listed below must be allowed.
 
-Noten hochladen und ABC bzw. MusicXML anfordern, oder `/noten-scan` aufrufen. Beim ersten Lauf installiert `scripts/setup.sh` homr (CPU) und die Modelle (~140 MB) nach `~/.cache/noten-scan`.
+## Usage
+
+Upload sheet music and ask for ABC or MusicXML, or call `/noten-scan`. On first run
+`scripts/setup.sh` installs homr (CPU) and the models (~140 MB) into `~/.cache/noten-scan`
+(override with `NOTEN_SCAN_CACHE`).
+
+## Requirements
+
+- Linux or macOS with **Bash 4+** (on macOS: `brew install bash`; on Windows use WSL)
+- Python 3 with `venv`, poppler-utils (`pdfinfo`, `pdfimages`, `pdftoppm`)
+- Network access to `pypi.org`, `files.pythonhosted.org`, `github.com`,
+  `release-assets.githubusercontent.com` (installation and models)
+- Optional, for the preview image: Node.js, Playwright with Chromium, `registry.npmjs.org`
+
+## Known limitations
+
+OMR is not perfect. Handwriting is practically not recognized, and skewed or dark photos
+degrade the result. The skill therefore reviews the output against the original and fixes
+typical homr errors, but you should still proof-read the result. Details:
+[`skills/noten-scan/references/known-issues.md`](skills/noten-scan/references/known-issues.md).
+
+## Copyright note
+
+Scans of printed music are usually copyrighted. Do not commit scans or conversion results to
+public repositories.
+
+## Third-party components
+
+The skill does not bundle any third-party code; it downloads at first run:
+[homr](https://github.com/liebharc/homr) (AGPL-3.0, installed via pip into a local venv),
+[abcjs](https://www.abcjs.net/) (MIT, preview only) and Playwright (optional). Please observe
+their licenses.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

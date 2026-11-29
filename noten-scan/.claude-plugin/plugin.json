@@ -1,1 +1,14 @@
-{"name": "noten-scan", "description": "Wandelt Notenbl\u00e4tter (PDF-Scans oder Fotos, auch mehrseitig) per Notenerkennung (OMR, homr) in eine ABC-Datei f\u00fcr MobileSheets und eine MusicXML-Datei um, mit Vorschaubild. Verwenden, wenn der Nutzer Noten hochl\u00e4dt und ABC oder MusicXML haben m\u00f6chte, oder /noten-scan aufruft."}
+{
+  "name": "noten-scan",
+  "version": "1.0.0",
+  "description": "Converts sheet music (PDF scans or photos) into ABC and MusicXML with a preview image, using OMR (homr). Auch: Notenblatt scannen, Noten in ABC/MusicXML umwandeln.",
+  "license": "MIT",
+  "repository": "https://github.com/ABi2021/Skills",
+  "keywords": [
+    "sheet-music",
+    "omr",
+    "abc-notation",
+    "musicxml",
+    "mobilesheets"
+  ]
+}
